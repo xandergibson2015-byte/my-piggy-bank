@@ -1,0 +1,52 @@
+
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+out/
+release/
+
+# Electron Builder
+*.blockmap
+*.yml
+*.yaml
+
+# Debug logs
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
+*.log
+
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# Operating system files
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# IDE and editor settings
+.vscode/
+.idea/
+*.suo
+*.user
+*.swp
+
+# Temporary files
+*.tmp
+*.temp
+*.bak
+*.old
+
+# Local application data
+piggy-bank-data.json
+
+# Coverage and testing
+coverage/
+
+# Cache
+.cache/
+.parcel-cache/
