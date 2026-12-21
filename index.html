@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self'; script-src 'self';">
+  <title>My Piggy Bank</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <div class="pig-icon" aria-hidden="true">🐷</div>
+        <div>
+          <h1>My Piggy Bank</h1>
+          <p>Your little savings tracker</p>
+        </div>
+      </div>
+      <div class="saved-label"><span class="saved-dot"></span> Saved on this device</div>
+    </header>
+
+    <section class="balance-card">
+      <div class="balance-copy">
+        <p class="eyebrow">YOUR CURRENT BALANCE</p>
+        <div class="balance" id="balance">$0.00</div>
+        <p class="balance-hint">Every little bit adds up!</p>
+      </div>
+      <div class="big-pig" aria-hidden="true">🐷</div>
+    </section>
+
+    <section class="action-grid">
+      <article class="panel">
+        <h2>💰 Add money</h2>
+        <p class="panel-subtitle">Put some money into your piggy bank.</p>
+        <form id="deposit-form" class="money-form">
+          <label for="deposit-amount">Amount (USD)</label>
+          <div class="amount-wrap"><span>$</span><input id="deposit-amount" type="number" min="0.01" step="0.01" placeholder="0.00" required></div>
+          <label for="deposit-note">What is it from? <span class="optional">(optional)</span></label>
+          <input id="deposit-note" type="text" maxlength="80" placeholder="e.g. Allowance">
+          <button class="primary-button" type="submit">＋ Add to piggy bank</button>
+        </form>
+      </article>
+
+      <article class="panel">
+        <h2>🛍️ Take money out</h2>
+        <p class="panel-subtitle">Record money that you spend.</p>
+        <form id="withdraw-form" class="money-form">
+          <label for="withdraw-amount">Amount (USD)</label>
+          <div class="amount-wrap"><span>$</span><input id="withdraw-amount" type="number" min="0.01" step="0.01" placeholder="0.00" required></div>
+          <label for="withdraw-note">What was it for? <span class="optional">(optional)</span></label>
+          <input id="withdraw-note" type="text" maxlength="80" placeholder="e.g. A new game">
+          <button class="secondary-button" type="submit">− Withdraw money</button>
+        </form>
+      </article>
+    </section>
+
+    <section class="panel goal-panel">
+      <div class="section-heading">
+        <div>
+          <h2>🎯 Savings goal</h2>
+          <p class="panel-subtitle">Give yourself something to save toward.</p>
+        </div>
+        <button id="edit-goal" class="text-button" type="button">Set goal</button>
+      </div>
+      <div class="goal-line">
+        <div>
+          <div class="goal-amount" id="goal-amount">No goal set yet</div>
+          <div class="goal-caption" id="goal-caption">Choose a goal to track your progress.</div>
+        </div>
+        <div class="goal-percent" id="goal-percent">—</div>
+      </div>
+      <div class="progress-track"><div class="progress-fill" id="progress-fill"></div></div>
+    </section>
+
+    <section class="panel history-panel">
+      <div class="section-heading">
+        <div>
+          <h2>📋 Transaction history</h2>
+          <p class="panel-subtitle">Your latest deposits and withdrawals.</p>
+        </div>
+        <span class="count-pill" id="transaction-count">0 transactions</span>
+      </div>
+      <div id="transaction-list" class="transaction-list">
+        <div class="empty-state"><span>🐽</span><strong>Your piggy bank is waiting!</strong><p>Add your first deposit to get started.</p></div>
+      </div>
+    </section>
+    <div id="message" class="message" role="status" aria-live="polite"></div>
+    <footer>My Piggy Bank <span>•</span> A little saving goes a long way.</footer>
+  </main>
+  <script src="renderer.js"></script>
+</body>
+</html>

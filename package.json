@@ -1,0 +1,100 @@
+
+{
+  "name": "my-piggy-bank",
+  "version": "1.0.0",
+  "description": "My Piggy Bank Desktop Application",
+  "main": "main.js",
+  "author": {
+    "name": "Xander Gibson",
+    "email": "xandergibson2015@gmail.com"
+  },
+  "private": true,
+  "scripts": {
+    "start": "electron .",
+    "build": "electron-builder --win --mac --linux",
+    "build:win": "electron-builder --win",
+    "build:mac": "electron-builder --mac --x64 --publish=never && electron-builder --mac --arm64 --publish=never",
+    "build:linux": "electron-builder --linux"
+  },
+  "devDependencies": {
+    "electron": "22.3.27",
+    "electron-builder": "26.0.12"
+  },
+  "build": {
+    "appId": "com.mypiggybank.desktop",
+    "productName": "My Piggy Bank",
+    "directories": {
+      "output": "dist",
+      "buildResources": "assets"
+    },
+    "files": [
+      "**/*",
+      "!dist/**/*"
+    ],
+    "win": {
+      "icon": "assets/icon.ico",
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64",
+            "arm64"
+          ]
+        },
+        {
+          "target": "msi",
+          "arch": [
+            "x64",
+            "arm64"
+          ]
+        }
+      ],
+      "artifactName": "My-Piggy-Bank-${version}-${arch}.${ext}"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true
+    },
+    "mac": {
+      "icon": "assets/icon.icns",
+      "minimumSystemVersion": "10.13.0",
+      "target": [
+        "dmg",
+        "pkg"
+      ],
+      "artifactName": "My-Piggy-Bank-${version}-${arch}.${ext}",
+      "category": "public.app-category.finance"
+    },
+    "linux": {
+      "icon": "assets/icon.png",
+      "target": [
+        {
+          "target": "AppImage",
+          "arch": [
+            "x64",
+            "arm64"
+          ]
+        },
+        {
+          "target": "deb",
+          "arch": [
+            "x64",
+            "arm64"
+          ]
+        }
+      ],
+      "category": "Office",
+      "artifactName": "My-Piggy-Bank-${version}-${arch}.${ext}"
+    }
+  },
+  "keywords": [
+    "piggy-bank",
+    "savings",
+    "money-tracker",
+    "finance"
+  ],
+  "license": "MIT",
+  "type": "commonjs"
+}
