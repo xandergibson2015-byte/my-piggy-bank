@@ -74,13 +74,19 @@
     </section>
 
     <section class="panel history-panel">
-      <div class="section-heading">
-        <div>
-          <h2>📋 Transaction history</h2>
-          <p class="panel-subtitle">Your latest deposits and withdrawals.</p>
-        </div>
-        <span class="count-pill" id="transaction-count">0 transactions</span>
-      </div>
+
+     <div class="section-heading">
+       <div>
+         <h2>📋 Transaction history</h2>
+         <p class="panel-subtitle">Your latest deposits and withdrawals.</p>
+       </div>
+       <div class="history-actions">
+         <span class="count-pill" id="transaction-count">0 transactions</span>
+         <button id="clear-history" class="danger-button" type="button">
+           Clear History
+         </button>
+       </div>
+     </div>
       <div id="transaction-list" class="transaction-list">
         <div class="empty-state"><span>🐽</span><strong>Your piggy bank is waiting!</strong><p>Add your first deposit to get started.</p></div>
       </div>

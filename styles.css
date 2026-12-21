@@ -64,4 +64,20 @@ button:active { transform: translateY(0); }
 .message.success { color: #399966; }
 footer { text-align: center; color: #b39da6; font-size: 11px; margin-top: 12px; }
 footer span { padding: 0 5px; }
+.history-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.danger-button {
+  color: #c94f68;
+  background: #fff0f2;
+  padding: 8px 13px;
+  font-size: 12px;
+}
+
+.danger-button:hover {
+  background: #ffe1e7;
+}
 @media (max-width: 800px) { .app-shell { padding: 22px; } .action-grid { grid-template-columns: 1fr; } }

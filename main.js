@@ -87,6 +87,13 @@ ipcMain.handle("piggy:set-goal", (_event, amountCents) => {
   return { ok: true, data };
 });
 
+ipcMain.handle("piggy:clear-history", () => {
+  const data = readData();
+  data.transactions = [];
+  writeData(data);
+  return { ok: true, data };
+});
+
 app.whenReady().then(() => {
   createWindow();
   app.on("activate", () => {

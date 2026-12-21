@@ -109,6 +109,31 @@ byId("edit-goal").addEventListener("click", async () => {
   showMessage(amount === 0 ? "Savings goal cleared." : "Savings goal updated!", true);
 });
 
+
+byId("clear-history").addEventListener("click", async () => {
+  if (appData.transactions.length === 0) {
+    showMessage("There is no transaction history to clear.");
+    return;
+  }
+
+  const confirmed = window.confirm(
+    "Are you sure you want to clear your entire transaction history? This cannot be undone."
+  );
+
+  if (!confirmed) return;
+
+  const result = await window.piggyBank.clearHistory();
+
+  if (!result.ok) {
+    showMessage("Unable to clear transaction history.");
+    return;
+  }
+
+  appData = result.data;
+  render();
+  showMessage("Transaction history cleared successfully!", true);
+});
+
 (async function init() {
   appData = await window.piggyBank.getData();
   render();
